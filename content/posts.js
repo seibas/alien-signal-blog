@@ -1,4 +1,5 @@
 import { getAllPosts as getPostsFromDB, getPostBySlug as getPostFromDB } from '@/lib/db';
+import { isHiddenPost } from '@/content/hiddenPosts';
 
 // For local development fallback
 const fallbackPosts = [
@@ -279,19 +280,23 @@ export const posts = fallbackPosts;
 export async function getAllPosts() {
   try {
     const dbPosts = await getPostsFromDB();
-    return dbPosts.length > 0 ? dbPosts : fallbackPosts;
+    const all = dbPosts.length > 0 ? dbPosts : fallbackPosts;
+    // Hidden posts stay in the database but are not shown on the site.
+    return all.filter((p) => !isHiddenPost(p));
   } catch (error) {
     console.error('Error fetching posts from database:', error);
-    return fallbackPosts;
+    return fallbackPosts.filter((p) => !isHiddenPost(p));
   }
 }
 
 export async function getPostBySlug(slug) {
   try {
     const post = await getPostFromDB(slug);
-    return post || fallbackPosts.find((p) => p.slug === slug) || null;
+    const found = post || fallbackPosts.find((p) => p.slug === slug) || null;
+    return isHiddenPost(found) ? null : found;
   } catch (error) {
     console.error('Error fetching post from database:', error);
-    return fallbackPosts.find((p) => p.slug === slug) || null;
+    const found = fallbackPosts.find((p) => p.slug === slug) || null;
+    return isHiddenPost(found) ? null : found;
   }
 }
