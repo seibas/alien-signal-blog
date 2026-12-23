@@ -10,6 +10,7 @@ export default function SiteFooter() {
       <div className="footerInner">
         <div>© {year} Alien Signal Blog</div>
         <div>{t('greenSignal')} + {t('orangeAccent')} • {t('builtWith')} Next.js</div>
+        <div>Test Claude · 23/12</div>
       </div>
     </footer>
   );
