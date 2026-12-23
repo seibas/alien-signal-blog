@@ -6,6 +6,7 @@ import PostCard from "@/components/PostCard";
 import NewPostForm from "@/components/NewPostForm";
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/hooks/useTranslation';
+import { authHeaders } from '@/lib/authHeaders';
 
 const QuickCapture = dynamic(() => import('@/components/QuickCapture'), { ssr: false });
 
@@ -23,7 +24,7 @@ export default function BlogIndexClient({ initialPosts }) {
     if (!confirm('Fix all invalid slugs? This will update posts with spaces/special characters in their URLs.')) return;
 
     try {
-      const response = await fetch('/api/posts/fix-slugs', { method: 'POST' });
+      const response = await fetch('/api/posts/fix-slugs', { method: 'POST', headers: authHeaders() });
       const data = await response.json();
 
       if (data.success) {
@@ -76,7 +77,7 @@ export default function BlogIndexClient({ initialPosts }) {
       for (const slug of selectedPosts) {
         await fetch('/api/posts/delete', {
           method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ slug })
         });
       }

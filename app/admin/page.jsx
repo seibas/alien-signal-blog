@@ -8,7 +8,7 @@ export default function AdminLoginPage() {
   const [error, setError] = useState('');
   const router = useRouter();
 
-  const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || '0904';
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     // Check if already authenticated
@@ -18,14 +18,32 @@ export default function AdminLoginPage() {
     }
   }, [router]);
 
-  const handleLogin = (e) => {
+  // The password is checked on the server (/api/auth/verify), never in the browser.
+  // On success the server returns a login token, which admin API calls send back.
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      sessionStorage.setItem('admin_authenticated', 'true');
-      router.push('/blog');
-    } else {
-      setError('Invalid password. Access denied.');
+    setError('');
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/auth/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        sessionStorage.setItem('admin_token', data.token);
+        sessionStorage.setItem('admin_authenticated', 'true');
+        router.push('/blog');
+      } else {
+        setError(data.error || 'Invalid password. Access denied.');
+        setPassword('');
+      }
+    } catch (err) {
+      setError('Login failed. Please try again.');
       setPassword('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -47,14 +65,11 @@ export default function AdminLoginPage() {
               autoFocus
             />
             {error && <div className="auth-error">{error}</div>}
-            <button type="submit" className="btn btnPrimary auth-submit">
-              🔓 Login
+            <button type="submit" className="btn btnPrimary auth-submit" disabled={isLoading}>
+              {isLoading ? 'Checking…' : '🔓 Login'}
             </button>
           </form>
 
-          <div className="auth-hint">
-            <small>Hint: 0904</small>
-          </div>
         </div>
       </div>
     </section>

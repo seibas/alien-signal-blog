@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { toast } from '@/lib/toast';
+import { authHeaders } from '@/lib/authHeaders';
 
 export default function AvatarUploadWidget() {
   const [uploading, setUploading] = useState(false);
@@ -48,6 +49,7 @@ export default function AvatarUploadWidget() {
 
       const response = await fetch('/api/posts/upload-image', {
         method: 'POST',
+        headers: authHeaders(),
         body: formData,
       });
 

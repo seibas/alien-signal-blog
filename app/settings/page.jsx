@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { toast } from '@/lib/toast';
+import { authHeaders } from '@/lib/authHeaders';
 
 export default function SettingsPage() {
   const [uploading, setUploading] = useState(false);
@@ -40,6 +41,7 @@ export default function SettingsPage() {
 
       const response = await fetch('/api/posts/upload-image', {
         method: 'POST',
+        headers: authHeaders(),
         body: formData,
       });
 

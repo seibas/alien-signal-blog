@@ -50,6 +50,7 @@ const TableOfContents = dynamic(() => import('./TableOfContents'), { ssr: false 
 
 // Import syntax highlighter theme
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { authHeaders } from '@/lib/authHeaders';
 
 /**
  * Rule 5.2: Extract to Memoized Components
@@ -233,9 +234,9 @@ export default function EditableBlogPost({ post }) {
     try {
       const response = await fetch('/api/posts/update', {
         method: 'POST',
-        headers: {
+        headers: authHeaders({
           'Content-Type': 'application/json',
-        },
+        }),
         body: JSON.stringify({
           slug: post.slug,
           title: editedPost.title,
@@ -282,9 +283,9 @@ export default function EditableBlogPost({ post }) {
     try {
       const response = await fetch('/api/posts/delete', {
         method: 'DELETE',
-        headers: {
+        headers: authHeaders({
           'Content-Type': 'application/json',
-        },
+        }),
         body: JSON.stringify({ slug: post.slug }),
       });
 

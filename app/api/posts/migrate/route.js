@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { initializePosts } from '@/lib/db';
+import { requireAuth } from '@/lib/auth';
 
 export async function OPTIONS() {
   return NextResponse.json({}, {
@@ -12,11 +13,15 @@ export async function OPTIONS() {
 }
 
 export async function POST(request) {
+  // Only a logged-in admin can use this route.
+  const authError = await requireAuth(request);
+  if (authError) return authError;
+
   try {
     // Security: Only allow migration with a secret key
     const { secret, posts } = await request.json();
     
-    if (secret !== process.env.MIGRATION_SECRET && secret !== '0904') {
+    if (!process.env.MIGRATION_SECRET || secret !== process.env.MIGRATION_SECRET) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { 

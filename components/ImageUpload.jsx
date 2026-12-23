@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { toast } from '@/lib/toast';
 import { logger } from '@/lib/logger';
+import { authHeaders } from '@/lib/authHeaders';
 
 export default function ImageUpload({ onImageInsert }) {
   const [isDragging, setIsDragging] = useState(false);
@@ -49,6 +50,7 @@ export default function ImageUpload({ onImageInsert }) {
 
         const response = await fetch('/api/posts/upload-image', {
           method: 'POST',
+          headers: authHeaders(),
           body: formData,
         });
 

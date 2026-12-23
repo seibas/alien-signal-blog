@@ -66,7 +66,7 @@ You'll see a form with these fields:
 ### Variable 1:
 ```
 Name:  ADMIN_PASSWORD
-Value: 0904
+Value: (a long, unique password)
 ```
 ✅ Check: Production, Preview, Development  
 Click: **Add**
@@ -178,7 +178,7 @@ After redeployment:
 
 1. **Go to your live site:** https://your-project.vercel.app
 2. **Test admin login:** https://your-project.vercel.app/admin
-3. **Enter password:** `0904`
+3. **Enter password:** your admin password (the ADMIN_PASSWORD variable on Vercel)
 4. **Expected:** You should be able to log in! ✅
 
 ---
