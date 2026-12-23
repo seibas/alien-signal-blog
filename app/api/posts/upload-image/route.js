@@ -3,8 +3,13 @@ import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import { existsSync } from 'fs';
 import { put } from '@vercel/blob';
+import { requireAuth } from '@/lib/auth';
 
 export async function POST(request) {
+  // Only a logged-in admin can use this route.
+  const authError = await requireAuth(request);
+  if (authError) return authError;
+
   try {
     const formData = await request.formData();
     const file = formData.get('image');

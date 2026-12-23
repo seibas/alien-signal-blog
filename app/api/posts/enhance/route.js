@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { requireAuth } from '@/lib/auth';
 
 // Initialize Anthropic client
 const anthropic = new Anthropic({
@@ -103,6 +104,10 @@ function parseContentToBlocks(content) {
 }
 
 export async function POST(request) {
+  // Only a logged-in admin can use this route.
+  const authError = await requireAuth(request);
+  if (authError) return authError;
+
   try {
     const body = await request.json();
     const { title, content, useAI = true } = body;

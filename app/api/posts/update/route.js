@@ -1,8 +1,13 @@
 import { NextResponse } from 'next/server';
 import { updatePost } from '@/lib/db';
 import { applyRateLimit, rateLimitResponse } from '@/lib/rateLimit';
+import { requireAuth } from '@/lib/auth';
 
 export async function POST(request) {
+  // Only a logged-in admin can use this route.
+  const authError = await requireAuth(request);
+  if (authError) return authError;
+
   // Apply rate limiting
   const rateLimitResult = await applyRateLimit(request);
   if (!rateLimitResult.success) {

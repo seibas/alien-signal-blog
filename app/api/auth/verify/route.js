@@ -2,11 +2,12 @@ import { NextResponse } from 'next/server';
 import { SignJWT } from 'jose';
 import { applyAuthRateLimit, rateLimitResponse } from '@/lib/rateLimit';
 
-// Server-side only - never exposed to client
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '0904';
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'your-secret-key-change-this-in-production'
-);
+// Server-side only - never exposed to client.
+// Both values must be set as environment variables on Vercel; there is no fallback.
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const JWT_SECRET = process.env.JWT_SECRET
+  ? new TextEncoder().encode(process.env.JWT_SECRET)
+  : null;
 
 export async function POST(request) {
   try {
@@ -14,6 +15,14 @@ export async function POST(request) {
     const rateLimitResult = await applyAuthRateLimit(request);
     if (!rateLimitResult.success) {
       return rateLimitResponse(rateLimitResult.reset);
+    }
+
+    if (!ADMIN_PASSWORD || !JWT_SECRET) {
+      console.error('Auth error: ADMIN_PASSWORD or JWT_SECRET is not set');
+      return NextResponse.json(
+        { error: 'Admin login is not configured' },
+        { status: 500 }
+      );
     }
 
     const { password } = await request.json();

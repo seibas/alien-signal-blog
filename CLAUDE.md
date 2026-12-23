@@ -63,9 +63,16 @@ Ask: "What's your post about? Give me:"
 - **tags**: extract 3-5 relevant tags from content
 
 ### Step 4: Create Post
+Write routes need an admin login token. Get one first (the password is the
+`ADMIN_PASSWORD` variable; never paste it into chat or commit it):
 ```bash
+TOKEN=$(curl -s -X POST http://localhost:3000/api/auth/verify \
+  -H "Content-Type: application/json" \
+  -d "{\"password\":\"$ADMIN_PASSWORD\"}" | jq -r .token)
+
 curl -X POST http://localhost:3000/api/posts/create \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" \
   -d '{ ... post data ... }'
 ```
 

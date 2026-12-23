@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
+import { requireAuth } from '@/lib/auth';
 
 const POSTS_KEY = 'blog:posts';
 
@@ -33,11 +34,15 @@ function getRedis() {
 }
 
 export async function POST(request) {
+  // Only a logged-in admin can use this route.
+  const authError = await requireAuth(request);
+  if (authError) return authError;
+
   try {
     const { secret } = await request.json();
     
     // Security: Only allow reset with secret key
-    if (secret !== process.env.MIGRATION_SECRET && secret !== '0904') {
+    if (!process.env.MIGRATION_SECRET || secret !== process.env.MIGRATION_SECRET) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }

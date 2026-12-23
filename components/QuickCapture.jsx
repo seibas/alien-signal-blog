@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { toast } from '@/lib/toast';
 import { playAlienSound } from '@/lib/alienSound';
+import { authHeaders } from '@/lib/authHeaders';
 
 export default function QuickCapture({ onClose, onPostCreated }) {
   const [title, setTitle] = useState('');
@@ -24,7 +25,7 @@ export default function QuickCapture({ onClose, onPostCreated }) {
     try {
       const response = await fetch('/api/posts/enhance', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           title: title.trim() || 'Untitled Post',
           content: content.trim(),
@@ -67,7 +68,7 @@ export default function QuickCapture({ onClose, onPostCreated }) {
     try {
       const response = await fetch('/api/posts/create', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(postData)
       });
 
@@ -104,7 +105,7 @@ export default function QuickCapture({ onClose, onPostCreated }) {
     try {
       const response = await fetch('/api/posts/create', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(postData)
       });
 

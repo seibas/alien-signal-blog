@@ -42,7 +42,7 @@ npm run dev
 
 1. **Open your browser:** http://localhost:3000/admin
 2. **You should see:** The new authentication screen
-3. **Enter password:** `0904` (your current password)
+3. **Enter password:** your admin password (the ADMIN_PASSWORD variable on Vercel)
 4. **What happens:** 
    - It sends request to `/api/auth/verify`
    - Server validates password (server-side now!)
@@ -104,7 +104,7 @@ Add-Content -Path .gitignore -Value "`n# Environment variables`n.env.local`n.env
 
 | Name | Value | Note |
 |------|-------|------|
-| `ADMIN_PASSWORD` | `0904` (or your new password) | Change this to something stronger! |
+| `ADMIN_PASSWORD` | a long, unique password | Change this to something stronger! |
 | `JWT_SECRET` | (paste the secret you generated) | Must be 32+ characters |
 | `UPSTASH_REDIS_REST_URL` | `https://quiet-owl-32587.upstash.io` | From your .env.local |
 | `UPSTASH_REDIS_REST_TOKEN` | `AX9L...` (full token) | From your .env.local |
@@ -227,7 +227,7 @@ After testing, change your password to something more secure:
    - Or push any change to GitHub
 
 4. **Update your local `.env.local`:**
-   - Change `ADMIN_PASSWORD=0904` to your new password
+   - Change `ADMIN_PASSWORD` to your new password
 
 ---
 

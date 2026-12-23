@@ -18,7 +18,7 @@
 - **Author Bio Section** - Displays on blog posts with customizable avatar, name, title, and description
 
 ### Admin Features (Password-Protected)
-- **Admin Login** - Simple password authentication (default: "0904")
+- **Admin Login** - Simple password authentication (set with the ADMIN_PASSWORD variable on Vercel)
 - **Post Creation** - Multi-block editor with text and code blocks
 - **Post Editing** - Full edit capability with Monaco Editor for code
 - **Post Deletion** - Multi-select delete mode with visual checkmarks

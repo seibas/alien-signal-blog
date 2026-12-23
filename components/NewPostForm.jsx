@@ -6,6 +6,7 @@ import ImageUpload from './ImageUpload';
 import { playAlienSound } from '@/lib/alienSound';
 import { toast } from '@/lib/toast';
 import { logger } from '@/lib/logger';
+import { authHeaders } from '@/lib/authHeaders';
 
 export default function NewPostForm({ onCancel }) {
   // Generate URL-safe slug from title
@@ -84,7 +85,7 @@ export default function NewPostForm({ onCancel }) {
     try {
       const response = await fetch('/api/posts/enhance', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           title: newPost.title.trim() || 'Untitled Post',
           content: contentText,
@@ -217,9 +218,9 @@ export default function NewPostForm({ onCancel }) {
 
       const response = await fetch('/api/posts/create', {
         method: 'POST',
-        headers: {
+        headers: authHeaders({
           'Content-Type': 'application/json',
-        },
+        }),
         body: JSON.stringify(postData),
       });
 

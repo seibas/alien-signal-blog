@@ -33,7 +33,7 @@ https://your-site.vercel.app/api/posts/migrate
 Send a POST request with:
 ```json
 {
-  "secret": "0904",
+  "secret": "YOUR_MIGRATION_SECRET",
   "posts": [your posts array from posts.backup.js]
 }
 ```
@@ -42,7 +42,7 @@ Or use this curl command:
 ```bash
 curl -X POST https://your-site.vercel.app/api/posts/migrate \
   -H "Content-Type: application/json" \
-  -d '{"secret":"0904","posts":[...]}'
+  -d '{"secret":"YOUR_MIGRATION_SECRET","posts":[...]}'
 ```
 
 ### 5. Done! 🎉
