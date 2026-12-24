@@ -24,7 +24,7 @@ function generateJsonLd(post) {
       name: 'Alien Signal Blog',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://alien-signal.blog/icon.svg'
+        url: 'https://alien-signal.com/icon-192.png'
       }
     },
     mainEntityOfPage: {
