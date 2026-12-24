@@ -39,4 +39,4 @@ draft: true
 - A file article wins over a database post with the same slug.
 - Hidden slugs in `content/hiddenPosts.js` stay hidden here too.
 - Edit or remove a file article by changing the file, not in the Admin editor.
-- Files starting with `_` are ignored.
+- Files starting with `_`, and this README, are ignored.
