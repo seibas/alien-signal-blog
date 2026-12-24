@@ -7,7 +7,7 @@ tags: journey, ai, claude-code
 excerpt: I'm Seba. Italian, born in Venice, living in Tokyo. I'm a solo indie developer and product designer, and I build apps with AI.
 cover: /images/articles/signal-restart-cover.jpg
 coverAlt: A small alien at a desk at night with three glowing screens, the lights of Tokyo outside
-draft: true
+draft: false
 ---
 
 I'm Seba. Italian, born in Venice, living in Tokyo. I'm a solo indie developer and product designer, and I build apps with AI.
