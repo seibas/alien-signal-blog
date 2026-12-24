@@ -1,5 +1,6 @@
 import { getAllPosts as getPostsFromDB, getPostBySlug as getPostFromDB } from '@/lib/db';
 import { isHiddenPost } from '@/content/hiddenPosts';
+import { getFilePosts, getFilePostBySlug } from '@/lib/filePosts';
 
 // For local development fallback
 const fallbackPosts = [
@@ -276,20 +277,32 @@ The summit of mastery is yours to keep.`
 // Export for client components (they can't use async)
 export const posts = fallbackPosts;
 
+// Articles written as files (content/articles/) come first.
+// If a file article and a database post share a slug, the file wins.
+function withFilePosts(posts) {
+  const filePosts = getFilePosts();
+  const fileSlugs = new Set(filePosts.map((p) => p.slug));
+  return [...filePosts, ...posts.filter((p) => !fileSlugs.has(p.slug))]
+    .filter((p) => !isHiddenPost(p))
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+
 // Server-side functions that fetch from database
 export async function getAllPosts() {
   try {
     const dbPosts = await getPostsFromDB();
     const all = dbPosts.length > 0 ? dbPosts : fallbackPosts;
     // Hidden posts stay in the database but are not shown on the site.
-    return all.filter((p) => !isHiddenPost(p));
+    return withFilePosts(all);
   } catch (error) {
     console.error('Error fetching posts from database:', error);
-    return fallbackPosts.filter((p) => !isHiddenPost(p));
+    return withFilePosts(fallbackPosts);
   }
 }
 
 export async function getPostBySlug(slug) {
+  const filePost = getFilePostBySlug(slug);
+  if (filePost) return isHiddenPost(filePost) ? null : filePost;
   try {
     const post = await getPostFromDB(slug);
     const found = post || fallbackPosts.find((p) => p.slug === slug) || null;

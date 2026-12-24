@@ -1,5 +1,13 @@
 # Alien Signal Blog - Claude Code Workflow
 
+## Publishing as files (preferred)
+
+New posts are Markdown files in `content/articles/`, with their pictures in
+`public/images/articles/`. Publishing means merging the file to `main`; no
+password or API call is needed. See `content/articles/README.md` for the format.
+Always commit a new article with `draft: true` first and check it on the
+Vercel preview before going live.
+
 ## Quick Commands
 
 ### `automated post` or `magic button`
