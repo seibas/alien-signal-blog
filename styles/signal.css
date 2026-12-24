@@ -545,7 +545,7 @@ a.sg-go:hover,
   color: var(--color-green-primary);
 }
 
-.sg-article-body .sg-article-tags {
+.sg-article-body p.sg-article-tags {
   margin-top: 40px;
 }
 
@@ -682,6 +682,14 @@ a.sg-go:hover,
 .skill-card::before,
 .skill-card::after {
   content: none;
+}
+
+.skill-tag,
+.skill-version,
+.skill-code-block,
+.skill-copy-btn,
+.skill-expand-btn {
+  border-radius: 0;
 }
 
 /* ----- Footer ----- */

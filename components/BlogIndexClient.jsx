@@ -206,7 +206,7 @@ export default function BlogIndexClient({ initialPosts }) {
         </div>
 
         <div className="sg-posts">
-          {all.map((p) => (
+          {all.map((p, index) => (
             <div
               key={p.slug}
               style={{
@@ -243,7 +243,7 @@ export default function BlogIndexClient({ initialPosts }) {
                 transform: deleteMode && selectedPosts.includes(p.slug) ? 'scale(0.98)' : 'scale(1)',
                 transition: 'all 0.2s ease'
               }}>
-                <PostCard post={p} />
+                <PostCard post={p} priority={index === 0} />
               </div>
             </div>
           ))}
