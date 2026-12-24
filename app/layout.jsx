@@ -55,7 +55,7 @@ export const metadata = {
   },
   // viewport moved to viewport export below
   // themeColor moved to viewport export below
-  // Pixel art head. The 16, 32 and 48 px files are drawn on their own grid, so
+  // Scale head (test copy). The 16, 32 and 48 px files each have their own scales, so
   // each size is listed: a scaled one would blur the pixels.
   icons: {
     icon: [
