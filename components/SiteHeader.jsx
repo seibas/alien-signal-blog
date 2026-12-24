@@ -19,10 +19,10 @@ export default function SiteHeader() {
   const isHome = pathname === '/';
 
   // The Admin page is not in the menu: it opens at /admin.
+  // Skills is hidden for now: see app/_skills/page.jsx.
   const links = [
     { href: '/blog', label: t('blog') },
     { href: '/about', label: t('about') },
-    { href: '/skills', label: 'Skills' },
   ];
 
   useEffect(() => {
