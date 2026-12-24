@@ -123,13 +123,13 @@ export default function BlogIndexClient({ initialPosts }) {
           ✨
         </button>
       )}
-    <section className="container">
-      <div className="card cardPad">
-        <div style={{ marginBottom: '24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <h1 className="h2" style={{ fontSize: 28, margin: 0 }}>{t('logbook')}</h1>
+    <section className="sg-page sg-wrap">
+      <div>
+        <div className="sg-page-head">
+          <div className="sg-page-title">
+            <h1>{t('logbook')}</h1>
             {isAdmin && (
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                 {deleteMode ? (
                   <>
                     <button
@@ -202,12 +202,10 @@ export default function BlogIndexClient({ initialPosts }) {
             </div>
           )}
 
-          <p className="p" style={{ marginTop: deleteMode ? '16px' : '10px', marginBottom: 0 }}>
-            {t('logbookDesc')}
-          </p>
+          <p className="sg-lead">{t('logbookDesc')}</p>
         </div>
 
-        <div className="postGrid">
+        <div className="sg-posts">
           {all.map((p, index) => (
             <div
               key={p.slug}
@@ -245,7 +243,7 @@ export default function BlogIndexClient({ initialPosts }) {
                 transform: deleteMode && selectedPosts.includes(p.slug) ? 'scale(0.98)' : 'scale(1)',
                 transition: 'all 0.2s ease'
               }}>
-                <PostCard post={p} index={index} />
+                <PostCard post={p} priority={index === 0} />
               </div>
             </div>
           ))}

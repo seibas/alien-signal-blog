@@ -1,0 +1,723 @@
+/* ==========================================================================
+   Alien Signal, December 2026 look: 80s, but minimalist.
+   - One flat black ground. No glows, no stars, no boxes in boxes.
+   - Green for the signal, orange for the eye and for links to follow.
+   - Share Tech for titles, Share Tech Mono for dates and menus,
+     IBM Plex Sans for reading.
+   - One thing moves: the big name on the home.
+   Public pages use the sg- classes below. The admin pages still use globals.css.
+   ========================================================================== */
+
+:root {
+  --sg-line: #26322d;
+  --sg-dim: #a3b8b0;
+  --sg-title: 'Share Tech', 'IBM Plex Sans', system-ui, sans-serif;
+  --sg-mono: 'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace;
+  --sg-gutter: clamp(18px, 5vw, 60px);
+}
+
+.sg-wrap {
+  width: 100%;
+  max-width: calc(1120px + 2 * var(--sg-gutter));
+  margin-inline: auto;
+  padding-inline: var(--sg-gutter);
+}
+
+.sg-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ----- Small text and links ----- */
+.sg-meta {
+  margin: 0;
+  font-family: var(--sg-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sg-dim);
+}
+
+.sg-lead {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--sg-dim);
+}
+
+.sg-go {
+  display: inline-block;
+  padding-block: 10px;
+  font-family: var(--sg-mono);
+  font-size: 16px;
+  color: var(--color-orange-primary);
+}
+
+a.sg-go:hover,
+.sg-post:hover .sg-go {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ----- Header ----- */
+.sg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 74px;
+}
+
+.sg-brand {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+}
+
+.sg-brand-name {
+  display: block;
+  width: 168px;
+  height: auto;
+}
+
+.sg-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-family: var(--sg-mono);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.sg-nav a {
+  padding-block: 11px;
+  color: var(--sg-dim);
+}
+
+.sg-nav a:hover,
+.sg-nav a[aria-current] {
+  color: var(--text-primary);
+}
+
+.sg-lang {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sg-mono);
+  font-size: inherit;
+  color: var(--sg-dim);
+  cursor: pointer;
+}
+
+.sg-lang .is-on {
+  color: var(--color-green-primary);
+}
+
+/* ----- Phone menu ----- */
+.sg-menu-toggle {
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sg-mono);
+  font-size: 15px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sg-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 92px var(--sg-gutter) 32px;
+  overflow-y: auto;
+  background: var(--bg-primary);
+}
+
+.sg-menu a,
+.sg-menu > button:not(.sg-lang) {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-family: var(--sg-title);
+  font-size: 34px;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sg-menu a[aria-current] {
+  color: var(--color-green-primary);
+}
+
+.sg-menu .sg-lang {
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+/* The open menu covers the page, so its header must sit above everything. */
+.mobile-menu-open .sg-header {
+  z-index: 1000;
+}
+
+.mobile-menu-open .sg-brand {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .sg-header {
+    min-height: 62px;
+  }
+
+  .sg-brand-name {
+    width: 150px;
+  }
+
+  .sg-nav {
+    display: none;
+  }
+
+  .sg-menu-toggle {
+    display: block;
+  }
+
+  /* On the home the links fit next to the mark: no menu button needed. */
+  .sg-header--home .sg-nav {
+    display: flex;
+    gap: clamp(12px, 4.6vw, 26px);
+    font-size: 14px;
+  }
+
+  .sg-header--home .sg-menu-toggle {
+    display: none;
+  }
+}
+
+/* ----- The big name ----- */
+.sg-hero {
+  padding-top: clamp(20px, 3.4vw, 38px);
+}
+
+.sg-hero-name {
+  margin: 0;
+}
+
+.sg-sign {
+  container-type: inline-size;
+}
+
+.sg-sign-box {
+  position: relative;
+  aspect-ratio: 903 / 114;
+  color: var(--color-green-primary);
+}
+
+.sg-sign-box > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sg-sign-tall {
+  display: none;
+}
+
+/* Same width at which lib/scaleSign.js goes to two lines. */
+@container (max-width: 559.98px) {
+  .sg-sign-box {
+    aspect-ratio: 483 / 248;
+  }
+
+  .sg-sign-tall {
+    display: block;
+  }
+
+  .sg-sign-wide {
+    display: none;
+  }
+}
+
+.sg-sign-box.is-live svg {
+  visibility: hidden;
+}
+
+.sg-sign canvas {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sg-hero-line {
+  margin: clamp(16px, 2.4vw, 26px) 0 clamp(22px, 2.8vw, 30px);
+  font-size: clamp(17px, 1.7vw, 19px);
+  line-height: 1.5;
+}
+
+.sg-stripes {
+  display: grid;
+  gap: 7px;
+}
+
+.sg-stripes i {
+  display: block;
+  height: 1px;
+  background: var(--color-green-primary);
+}
+
+.sg-stripes i:nth-child(1) { height: 7px; }
+.sg-stripes i:nth-child(2) { height: 5px; }
+.sg-stripes i:nth-child(3) { height: 3px; }
+.sg-stripes i:nth-child(4) { height: 2px; }
+
+/* ----- Posts in lists ----- */
+.sg-latest {
+  padding-block: 34px 72px;
+}
+
+.sg-posts {
+  display: grid;
+  gap: 40px;
+}
+
+.sg-latest .sg-posts {
+  margin-top: 56px;
+}
+
+.sg-post {
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+
+.sg-post-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d1210;
+}
+
+.sg-post-cover img {
+  object-fit: cover;
+}
+
+.sg-post-cover svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: auto;
+}
+
+.sg-post h3 {
+  margin: 10px 0 12px;
+  font-size: 30px;
+  line-height: 1.12;
+}
+
+/* The whole block is the link. */
+.sg-post h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sg-post h3 a:focus-visible {
+  outline: 0;
+}
+
+.sg-post:focus-within:has(a:focus-visible) {
+  outline: 2px solid var(--color-orange-primary);
+  outline-offset: 6px;
+}
+
+.sg-post-excerpt {
+  display: -webkit-box;
+  margin: 0 0 6px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--sg-dim);
+}
+
+@media (min-width: 860px) {
+  .sg-post {
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  .sg-post--large {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .sg-post--large h3 {
+    font-size: 40px;
+  }
+}
+
+/* On phones the cover reaches both edges of the screen. */
+@media (max-width: 859px) {
+  .sg-latest {
+    padding-top: 22px;
+  }
+
+  .sg-wrap > .sg-post .sg-post-cover,
+  .sg-wrap .sg-posts .sg-post-cover {
+    margin-inline: calc(-1 * var(--sg-gutter));
+  }
+}
+
+/* ----- Simple pages: Blog, About, Skills, Signal lost ----- */
+.sg-page {
+  padding-block: clamp(26px, 4.4vw, 56px) 80px;
+}
+
+.sg-page-head {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.sg-page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sg-page h1 {
+  margin: 0;
+  font-size: clamp(36px, 5.4vw, 60px);
+  line-height: 1.05;
+}
+
+.sg-page-text {
+  max-width: 680px;
+}
+
+.sg-page-text p {
+  margin: 0 0 1.2em;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.sg-page-text .sg-meta {
+  margin-top: 2.2em;
+  font-size: 14px;
+}
+
+.sg-loading {
+  min-height: 60vh;
+  margin: 0;
+  padding: 80px var(--sg-gutter);
+  font-family: var(--sg-mono);
+  font-size: 15px;
+  text-align: center;
+  color: var(--sg-dim);
+}
+
+/* ----- Article ----- */
+.sg-article {
+  padding-block: clamp(14px, 3.4vw, 44px) 80px;
+}
+
+.sg-article-admin {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-inline: var(--sg-gutter);
+}
+
+.sg-article-head,
+.sg-article-body {
+  width: 100%;
+  max-width: calc(680px + 2 * var(--sg-gutter));
+  margin-inline: auto;
+  padding-inline: var(--sg-gutter);
+}
+
+.sg-article-head h1 {
+  margin: 10px 0 clamp(18px, 3vw, 34px);
+  font-size: clamp(31px, 5vw, 50px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.sg-note {
+  margin: -6px 0 22px;
+  font-family: var(--sg-mono);
+  font-size: 15px;
+  color: var(--color-orange-primary);
+}
+
+.sg-article-cover {
+  display: block;
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  object-fit: cover;
+}
+
+.sg-article-body {
+  padding-top: clamp(22px, 3.6vw, 44px);
+}
+
+.sg-article-body p,
+.sg-article-body li {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.sg-article-body p {
+  margin: 0 0 1.15em;
+}
+
+.sg-article-body h2 {
+  margin: 1.7em 0 0.55em;
+  font-size: clamp(25px, 3.2vw, 31px);
+  line-height: 1.15;
+}
+
+.sg-article-body ul {
+  margin: 0 0 1.15em;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-article-body li {
+  position: relative;
+  margin-bottom: 0.5em;
+  padding-left: 24px;
+}
+
+.sg-article-body li::before {
+  content: '';
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 11px;
+  height: 3px;
+  background: var(--color-green-primary);
+}
+
+.sg-article-body p.sg-meta {
+  margin: 0;
+  font-size: 14px;
+}
+
+.sg-article-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.8em 0;
+}
+
+.sg-code {
+  margin: 1.8em 0;
+  border: 1px solid var(--sg-line);
+  background: #0a0f0d;
+}
+
+.sg-code-language {
+  padding: 10px 18px 0;
+  font-family: var(--sg-mono);
+  font-size: 13px;
+  color: var(--color-green-primary);
+}
+
+.sg-article-body p.sg-article-tags {
+  margin-top: 40px;
+}
+
+/* Share */
+.share-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 40px;
+}
+
+.share-label {
+  margin-right: 6px;
+  font-family: var(--sg-mono);
+  font-size: 14px;
+  color: var(--sg-dim);
+}
+
+.share-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--sg-line);
+  border-radius: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.share-btn:hover,
+.share-btn.copied {
+  border-color: var(--color-green-primary);
+  color: var(--color-green-primary);
+}
+
+/* Author */
+.author-bio {
+  padding-block: 28px;
+  border-block: 1px solid var(--sg-line);
+}
+
+.author-bio-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.author-avatar {
+  flex: none;
+}
+
+.author-avatar img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  display: none;
+}
+
+.author-name {
+  margin: 0;
+  font-size: 23px;
+}
+
+.sg-article-body .author-title {
+  margin: 2px 0 8px;
+  font-family: var(--sg-mono);
+  font-size: 14px;
+  color: var(--color-green-primary);
+}
+
+.sg-article-body .author-description {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sg-dim);
+}
+
+/* Related */
+.related-posts {
+  margin-top: 44px;
+}
+
+.related-posts-header h2 {
+  margin: 0 0 20px;
+}
+
+.related-posts .sg-post h3 {
+  font-size: 25px;
+}
+
+@media (min-width: 860px) {
+  .related-posts .sg-post {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 859px) {
+  .related-posts .sg-post-cover {
+    margin-inline: 0;
+  }
+}
+
+.sg-article-body > .sg-go {
+  margin-top: 30px;
+}
+
+/* ----- Skills ----- */
+.skills-grid {
+  display: grid;
+  gap: 32px;
+  max-width: 820px;
+}
+
+.skill-card {
+  padding: 26px 0 0;
+  border: 0;
+  border-top: 1px solid var(--sg-line);
+  border-radius: 0;
+  background: none;
+}
+
+.skill-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.skill-card::before,
+.skill-card::after {
+  content: none;
+}
+
+.skill-tag,
+.skill-version,
+.skill-code-block,
+.skill-copy-btn,
+.skill-expand-btn {
+  border-radius: 0;
+}
+
+/* ----- Footer ----- */
+.sg-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  padding-block: 26px 34px;
+  font-family: var(--sg-mono);
+  font-size: 14px;
+  color: var(--sg-dim);
+}
+
+.sg-footer a {
+  color: var(--text-primary);
+}
+
+.sg-footer a:hover {
+  color: var(--color-green-primary);
+}
+
+/* ----- Reading progress: a plain line ----- */
+.reading-progress-container {
+  height: 2px;
+  background: none;
+}
+
+.reading-progress-bar {
+  background: var(--color-green-primary);
+  box-shadow: none;
+}

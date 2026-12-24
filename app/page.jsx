@@ -34,10 +34,7 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
 
-      <HeroText
-        headline="Broadcasting my coding journey"
-        rotating={["JavaScript", "Python", "React", "Next.js", "AI tools"]}
-      />
+      <HeroText />
 
       <HomeContent latest={latest} />
     </>

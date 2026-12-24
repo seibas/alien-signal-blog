@@ -27,9 +27,10 @@ draft: true
 ## Body
 
 - A blank line separates paragraphs. Each paragraph shows as its own block.
-- `## Heading` shows as a line in capitals.
-- `- item` shows as a bullet line.
+- `## Heading` shows as a heading.
+- `- item` shows as a bullet; items that follow each other become one list.
 - Code goes in a fence: ```` ```js ```` … ```` ``` ````.
+- The cover shows above the text, cut to 16:9. Keep what matters away from the edges.
 - `![alt text](/images/articles/picture.jpg)` on its own line adds a picture.
 - No bold or italics: the post page shows plain text.
 
