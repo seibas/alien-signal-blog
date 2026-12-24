@@ -7,6 +7,8 @@ import AlienWordmark from './AlienWordmark';
 /**
  * The big Alien Signal lettering, covered in scales that turn in a wave.
  * - One line on wide screens, two lines with fewer and bigger scales on phones.
+ * - The wave comes back by itself every few seconds.
+ * - The mouse, or a finger dragged sideways, turns the scales it passes over.
  * - Tap or click a letter to start the wave from there.
  * - Stops when it is off screen, and stays still with "reduce motion" on.
  * The flat letters below the canvas are the first paint, so nothing jumps.

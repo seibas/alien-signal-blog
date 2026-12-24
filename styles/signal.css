@@ -259,7 +259,7 @@ a.sg-go:hover,
 
 .sg-sign canvas {
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: pan-y pinch-zoom;
   -webkit-tap-highlight-color: transparent;
 }
 
