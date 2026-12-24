@@ -1,3 +1,9 @@
+/**
+ * Hidden for now, until the new skill is ready. A folder that starts with an
+ * underscore has no address, so /skills answers "Signal lost".
+ * To bring it back: rename app/_skills to app/skills and add
+ * { href: '/skills', label: 'Skills' } to the links in components/SiteHeader.jsx.
+ */
 import SkillsShowcase from "@/components/SkillsShowcase";
 
 export const metadata = {
