@@ -6,30 +6,24 @@ import { useTranslation } from "@/hooks/useTranslation";
 
 export default function HomeContent({ latest }) {
   const { t } = useTranslation();
+  const [first, ...others] = latest;
 
   return (
-    <section className="container">
-      <div className="card cardPad">
-        <h2 className="h2">{t('latestTransmissions')}</h2>
-        <p className="p">
-          {t('latestTransmissionsDesc')}
-        </p>
+    <section className="sg-wrap sg-latest">
+      <h2 className="sg-hidden">{t('latestTransmissions')}</h2>
 
-        <div style={{ height: 14 }} />
+      {first && <PostCard post={first} size="large" priority />}
 
-        <div className="postGrid">
-          {latest.map((p, index) => (
-            <PostCard key={p.slug} post={p} index={index} />
-          ))}
-        </div>
-
-        <div style={{ height: 12 }} />
-
-        <div className="btnRow">
-          <Link className="btn btnPrimary" href="/blog">{t('viewAllLogs')}</Link>
-          <Link className="btn btnGhost" href="/about">{t('aboutThisMission')}</Link>
-        </div>
-      </div>
+      {others.length > 0 && (
+        <>
+          <div className="sg-posts">
+            {others.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+          <Link className="sg-go" href="/blog">{t('viewAllLogs')} →</Link>
+        </>
+      )}
     </section>
   );
 }

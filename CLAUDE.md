@@ -153,8 +153,11 @@ Response: { slug, tags, excerpt, readTime }
 
 ## Color Theme
 - Primary: Green (#00ff8c)
-- Accent: Orange (#ff9100)
-- Background: Dark (#0a0a0a)
+- Accent: Orange (#ff8c00)
+- Background: Flat black (#050706), no glows or gradients
+- Titles: Share Tech. Dates and menus: Share Tech Mono. Reading: IBM Plex Sans
+- Public pages are styled in `styles/signal.css` (`sg-` classes); `app/globals.css` serves the admin pages
+- The Alien Signal lettering is drawn in `lib/scaleSign.js`; only the home shows it moving
 
 ---
 

@@ -11,30 +11,15 @@ export const metadata = {
 
 export default function SkillsPage() {
   return (
-    <section className="container">
-      <div className="skills-page">
-        <div className="skills-header">
-          <pre className="skills-ascii" aria-label="SKILLS">{`
- ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗
-██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝
-██║     ██║     ███████║██║   ██║██║  ██║█████╗
-██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝
-╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗
- ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝
-      ███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
-      ██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
-      ███████╗█████╔╝ ██║██║     ██║     ███████╗
-      ╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
-      ███████║██║  ██╗██║███████╗███████╗███████║
-      ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝`}</pre>
-          <h1 className="skills-title">Claude Code Skills</h1>
-          <p className="skills-subtitle">
-            Ready-to-use skills and templates for Claude Code. Copy the install command and enhance your workflow.
-          </p>
-        </div>
-
-        <SkillsShowcase />
+    <section className="sg-page sg-wrap">
+      <div className="sg-page-head">
+        <h1>Claude Code Skills</h1>
+        <p className="sg-lead">
+          Ready-to-use skills and templates for Claude Code. Copy the install command and enhance your workflow.
+        </p>
       </div>
+
+      <SkillsShowcase />
     </section>
   );
 }

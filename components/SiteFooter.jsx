@@ -6,11 +6,10 @@ export default function SiteFooter() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   return (
-    <footer className="footer">
-      <div className="footerInner">
-        <div>© {year} Alien Signal Blog</div>
-        <div>{t('greenSignal')} + {t('orangeAccent')} • {t('builtWith')} Next.js</div>
-      </div>
+    <footer className="sg-footer sg-wrap">
+      <span>© {year} Alien Signal</span>
+      <span>{t('builtWith')} Next.js</span>
+      <a href="/feed.xml">RSS</a>
     </footer>
   );
 }

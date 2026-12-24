@@ -9,33 +9,27 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <section className="container">
-      <div className="card cardPad">
-        <h1 className="h2" style={{ fontSize: 28 }}>About Me</h1>
+    <section className="sg-page sg-wrap">
+      <div className="sg-page-head">
+        <h1>About Me</h1>
+      </div>
 
-        <p className="p" style={{ marginTop: 10 }}>
+      <div className="sg-page-text">
+        <p>
           This is the start of my exploration into the digital unknown.
         </p>
-        <p className="p" style={{ marginTop: 10 }}>
+        <p>
           Guided by curiosity and a fascination with how systems communicate and evolve,
           I am diving into the world of coding—a universe built on logic, creativity,
           and infinite possibility. Programming is more than a technical skill to me;
           it is a language that shapes reality in the digital age.
         </p>
-        <p className="p" style={{ marginTop: 10 }}>
+        <p>
           Each line of code is a signal, each project a new discovery. As I continue to learn
           and experiment, my goal is to grow into a skilled programmer capable of building
           meaningful systems. The process itself—learning, failing, improving—is what drives me forward.
         </p>
-
-        <div style={{ height: 16 }} />
-
-        <div className="badges">
-          <span className="badge green">Green Signal</span>
-          <span className="badge orange">Orange Accent</span>
-          <span className="badge">Learning in public</span>
-          <span className="badge">Projects + notes</span>
-        </div>
+        <p className="sg-meta">Learning in public, projects + notes</p>
       </div>
     </section>
   );

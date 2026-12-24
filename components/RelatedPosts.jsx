@@ -60,49 +60,14 @@ export default function RelatedPosts({ currentPost, allPosts }) {
   return (
     <section className="related-posts">
       <div className="related-posts-header">
-        <h2 className="h2">{t('relatedTransmissions')}</h2>
-        <p className="p" style={{ fontSize: '14px', opacity: 0.7 }}>
-          {t('morePostsFromSameTopicClusters')}
-        </p>
+        <h2>{t('relatedTransmissions')}</h2>
       </div>
 
-      <div className="postGrid">
+      <div className="sg-posts">
         {relatedPosts.map(post => (
           <PostCard key={post.slug} post={post} />
         ))}
       </div>
-
-      <style jsx>{`
-        .related-posts {
-          margin-top: 60px;
-          padding-top: 60px;
-          border-top: 1px solid var(--border-primary);
-        }
-
-        .related-posts-header {
-          margin-bottom: 32px;
-        }
-
-        .related-posts-header .h2 {
-          margin-bottom: 8px;
-          background: linear-gradient(90deg, var(--color-green-primary), var(--color-orange-primary));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          display: inline-block;
-        }
-
-        @media (max-width: 768px) {
-          .related-posts {
-            margin-top: 40px;
-            padding-top: 40px;
-          }
-
-          .related-posts-header {
-            margin-bottom: 24px;
-          }
-        }
-      `}</style>
     </section>
   );
 }

@@ -70,13 +70,12 @@ export default async function BlogPostPage({ params }) {
 
   if (!post) {
     return (
-      <section className="container">
-        <div className="card cardPad">
-          <h1 className="h2">Signal lost</h1>
-          <p className="p">That log entry was not found.</p>
-          <div style={{ height: 14 }} />
-          <Link className="btn btnPrimary" href="/blog">Back to Logbook</Link>
+      <section className="sg-page sg-wrap">
+        <div className="sg-page-head">
+          <h1>Signal lost</h1>
+          <p className="sg-lead">That log entry was not found.</p>
         </div>
+        <Link className="sg-go" href="/blog">Back to Logbook →</Link>
       </section>
     );
   }

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from "next/link";
-import AlienLogo from "./AlienLogo";
+import AlienWordmark, { AlienMark } from "./AlienWordmark";
 import MobileMenu from "./MobileMenu";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -16,6 +16,14 @@ export default function SiteHeader() {
   const [showQuickCapture, setShowQuickCapture] = useState(false);
   const pathname = usePathname();
   const { t } = useTranslation();
+  const isHome = pathname === '/';
+
+  // The Admin page is not in the menu: it opens at /admin.
+  const links = [
+    { href: '/blog', label: t('blog') },
+    { href: '/about', label: t('about') },
+    { href: '/skills', label: 'Skills' },
+  ];
 
   useEffect(() => {
     const checkAuth = () => {
@@ -56,28 +64,27 @@ export default function SiteHeader() {
         />
       )}
       
-      <header className="header">
-        <div className="headerInner">
-          <Link className="brand" href="/">
-            <AlienLogo />
-            <span>ALIEN SIGNAL</span>
-          </Link>
+      {/* On the home the big sign is the name, so the header keeps only the mark. */}
+      <header className={`sg-header sg-wrap ${isHome && !isAdmin ? 'sg-header--home' : ''}`}>
+        <Link className="sg-brand" href="/" aria-label="Alien Signal, home">
+          {isHome ? <AlienMark /> : <AlienWordmark className="sg-brand-name" />}
+        </Link>
 
-          <nav className="nav" aria-label="Primary">
-            <Link href="/">{t('home')}</Link>
-            <Link href="/about">{t('about')}</Link>
-            <Link href="/blog">{t('blog')}</Link>
-            <Link href="/skills">Skills</Link>
-            {!isAdmin && <Link href="/admin"> {t('admin')}</Link>}
-            <span className="desktop-lang-switcher"><LanguageSwitcher /></span>
-          </nav>
+        <nav className="sg-nav" aria-label="Primary">
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+          <LanguageSwitcher />
+        </nav>
 
-          <MobileMenu 
-            isAdmin={isAdmin} 
-            onLogout={handleLogout}
-            onQuickCapture={handleQuickCapture}
-          />
-        </div>
+        <MobileMenu
+          links={links}
+          isAdmin={isAdmin}
+          onLogout={handleLogout}
+          onQuickCapture={handleQuickCapture}
+        />
       </header>
 
       {isAdmin && pathname === '/' && (

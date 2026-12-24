@@ -1,9 +1,8 @@
 import "./globals.css";
+import "@/styles/signal.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import BackToTop from "@/components/BackToTop";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import ReadingModeToggle from "@/components/ReadingModeToggle";
 import ScrollToTop from "@/components/ScrollToTop";
 import ReadingProgress from "@/components/ReadingProgress";
 import SkipLink from "@/components/SkipLink";
@@ -73,8 +72,8 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#020304' },
-    { media: '(prefers-color-scheme: light)', color: '#020304' }
+    { media: '(prefers-color-scheme: dark)', color: '#050706' },
+    { media: '(prefers-color-scheme: light)', color: '#050706' }
   ]
 };
 
@@ -92,7 +91,7 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Audiowide&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Share+Tech&family=Share+Tech+Mono&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -108,8 +107,6 @@ export default function RootLayout({ children }) {
               <SiteHeader />
               <main id="main-content" className="main" tabIndex={-1}>{children}</main>
               <SiteFooter />
-              <BackToTop />
-              <ReadingModeToggle />
             </div>
           </LanguageProvider>
         </ErrorBoundary>

@@ -4,15 +4,11 @@ import { useState, useEffect, memo, useMemo, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import TypingAnimation from './TypingAnimation';
 import AuthorBio from './AuthorBio';
-import NewsletterSignup from './NewsletterSignup';
 import { playAlienSound } from '@/lib/alienSound';
 import { toast } from '@/lib/toast';
 import { logger } from '@/lib/logger';
-import SpatialBlurTitle from './SpatialBlurTitle';
 import { useTranslation, usePostTranslation } from '@/hooks/useTranslation';
-import LanguageSwitcher from './LanguageSwitcher';
 
 /**
  * Rule 2.4: Dynamic Imports for Heavy Components
@@ -23,15 +19,7 @@ const SyntaxHighlighter = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div style={{
-        background: '#1e1e1e',
-        borderRadius: 10,
-        padding: 18,
-        color: '#888',
-        fontFamily: 'monospace'
-      }}>
-        Loading code...
-      </div>
+      <div style={{ padding: 18 }}>Loading code...</div>
     ),
   }
 );
@@ -45,7 +33,6 @@ const RelatedPosts = dynamic(() => import('./RelatedPosts'), { ssr: false });
 const ShareButtons = dynamic(() => import('./ShareButtons'), { ssr: false });
 
 // Dynamic imports with ssr: false to prevent hydration errors
-const Breadcrumb = dynamic(() => import('./Breadcrumb'), { ssr: false });
 const TableOfContents = dynamic(() => import('./TableOfContents'), { ssr: false });
 
 // Import syntax highlighter theme
@@ -60,39 +47,48 @@ const CodeBlock = memo(function CodeBlock({ code, language }) {
   const displayLanguage = language || 'javascript';
 
   return (
-    <div style={{ margin: '2em 0' }}>
-      {/* Language label for accessibility and UX */}
-      <div style={{
-        display: 'inline-block',
-        padding: '4px 12px',
-        marginBottom: '8px',
-        background: 'rgba(0, 255, 65, 0.12)',
-        border: '1px solid rgba(0, 255, 65, 0.3)',
-        borderRadius: '6px 6px 0 0',
-        fontSize: '12px',
-        fontWeight: 600,
-        textTransform: 'uppercase',
-        letterSpacing: '0.5px',
-        color: '#00FF41',
-        fontFamily: "'Share Tech Mono', monospace"
-      }}>
-        {displayLanguage}
-      </div>
+    <div className="sg-code">
+      <div className="sg-code-language">{displayLanguage}</div>
       <SyntaxHighlighter
         language={displayLanguage}
         style={vscDarkPlus}
-        customStyle={{
-          borderRadius: '0 10px 10px 10px',
-          fontSize: 16,
-          padding: 18,
-          marginTop: 0
-        }}
+        customStyle={{ fontSize: 15, padding: 18, margin: 0, background: 'transparent' }}
       >
         {code}
       </SyntaxHighlighter>
     </div>
   );
 });
+
+function ArticleImage({ src, alt }) {
+  return (
+    <Image
+      className="sg-article-image"
+      src={src}
+      alt={alt || ''}
+      width={1360}
+      height={900}
+      sizes="(max-width: 720px) 100vw, 680px"
+    />
+  );
+}
+
+/**
+ * Articles store each list item as its own text block that starts with "• ".
+ * Put the items that follow each other into one list.
+ */
+function groupListItems(blocks) {
+  const out = [];
+  for (const block of blocks) {
+    const item = block.type === 'text' && /^•\s+/.test(block.value || '') && !block.value.includes('\n');
+    if (!item) { out.push(block); continue; }
+    const text = block.value.replace(/^•\s+/, '');
+    const last = out[out.length - 1];
+    if (last?.type === 'list') last.items.push(text);
+    else out.push({ type: 'list', items: [text] });
+  }
+  return out;
+}
 
 /**
  * Rule 5.5: Use Lazy State Initialization
@@ -797,186 +793,81 @@ export default function EditableBlogPost({ post }) {
         ? [{ type: 'text', value: post.content.join('\n\n') }]
         : [{ type: 'text', value: post.content || '' }]));
 
+  // The first picture is the cover: it goes above the text, wider than it.
+  const cover = blocks[0]?.type === 'image' && blocks[0].src ? blocks[0] : null;
+  const body = groupListItems(cover ? blocks.slice(1) : blocks);
+
   return (
-    <article className="article">
-      <div className="card cardPad">
-        {/* Language Switcher - Top Right */}
-        <div style={{ 
-          position: 'fixed', 
-          top: '-21px', 
-          right: '-12px',
-          zIndex: 26,
-          
-        }}>
-          <LanguageSwitcher />
+    <article className="sg-article">
+      {isAdmin && (
+        <div className="sg-article-admin">
+          <button className="btn btnGhost" onClick={() => setIsEditing(true)} title="Edit post">Edit</button>
+          <button className="btn btnGhost" onClick={handleDelete} title="Delete post">Delete</button>
         </div>
+      )}
 
-        {/* Translation Status Indicators */}
-        {isTranslating && (
-          <div className="translation-loading">
-            🛸 Translating to Italian...
-          </div>
-        )}
-        
-        {translationError && (
-          <div className="translation-error">
-            ⚠️ Translation failed. Showing original.
-          </div>
-        )}
+      <header className="sg-article-head">
+        <p className="sg-meta">{[editedPost.date, editedPost.readTime].filter(Boolean).join(', ')}</p>
+        <h1>{displayTitle || editedPost.title}</h1>
+        {isTranslating && <p className="sg-note" role="status">{t('translating')}</p>}
+        {translationError && <p className="sg-note" role="status">{t('translationFailed')}</p>}
+      </header>
 
-        {/* Breadcrumb Navigation */}
-        <Breadcrumb customTitle={editedPost.title} />
-
-        {isAdmin && (
-          <button 
-            className="edit-toggle-btn"
-            onClick={() => setIsEditing(true)}
-            title="Edit post"
-          >
-            ✏️ Edit
-          </button>
-        )}
-        {isAdmin && (
-          <button
-            className="edit-toggle-btn"
-            onClick={handleDelete}
-            title="Delete post"
-            style={{
-              right: '80px',
-              background: 'rgba(202, 74, 74, 0.9)',
-              borderColor: 'rgba(202, 74, 74, 0.5)'
-            }}
-          >
-            🗑️ Delete
-          </button>
-        )}
-
-        <div className="postMeta">
-          <span>{editedPost.date}</span>
-          <span>{editedPost.readTime}</span>
-        </div>
-
-        <SpatialBlurTitle 
-          text={displayTitle || editedPost.title} 
-          as="h1"
-          sparkleCount={8}
-          className="post-main-title"
+      {cover && (
+        <Image
+          className="sg-article-cover"
+          src={cover.src}
+          alt={cover.alt || ''}
+          width={1600}
+          height={900}
+          sizes="(max-width: 1120px) 100vw, 1120px"
+          priority
         />
-        
-        <p className="articleMeta">
-          Tags: {displayTags.join(' • ')}
-        </p>
+      )}
 
-        {/* Social Sharing */}
-        <ShareButtons title={displayTitle} slug={post.slug} />
-
-        {/* Table of Contents */}
+      <div className="sg-article-body">
         <TableOfContents contentRef={contentRef} />
 
-        <div className="articleContent" ref={contentRef}>
-          {blocks.map((block, idx) => {
+        <div ref={contentRef}>
+          {body.map((block, idx) => {
             if (block.type === 'code') {
-              return (
-                <CodeBlock key={idx} code={block.value} language={block.language} />
-              );
-            } else if (block.type === 'image') {
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    position: 'relative',
-                    maxWidth: '85%',
-                    margin: '2em auto',
-                    borderRadius: '12px',
-                    overflow: 'hidden',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-                    border: '1px solid rgba(234,255,247,.1)'
-                  }}
-                >
-                  <Image
-                    src={block.src}
-                    alt={block.alt || 'Blog image'}
-                    width={800}
-                    height={600}
-                    style={{
-                      width: '100%',
-                      height: 'auto',
-                      display: 'block'
-                    }}
-                  />
-                </div>
-              );
-            } else {
-              // Render text with inline image support
-              const contentParts = renderContent(block.value || '');
-              return (
-                <div key={idx} style={{ marginBottom: '1.5em' }}>
-                  {contentParts.map((part, partIdx) => {
-                    if (part.type === 'image') {
-                      return (
-                        <div
-                          key={partIdx}
-                          style={{
-                            position: 'relative',
-                            maxWidth: '85%',
-                            margin: '2em auto',
-                            borderRadius: '12px',
-                            overflow: 'hidden',
-                            boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-                            border: '1px solid rgba(234,255,247,.1)'
-                          }}
-                        >
-                          <Image
-                            src={part.src}
-                            alt={part.alt}
-                            width={800}
-                            height={600}
-                            style={{
-                              width: '100%',
-                              height: 'auto',
-                              display: 'block'
-                            }}
-                            loading="lazy"
-                          />
-                        </div>
-                      );
-                    }
-                    return part.content ? (
-                      <TypingAnimation key={partIdx} speed={8}>
-                        {part.content}
-                      </TypingAnimation>
-                    ) : null;
-                  })}
-                </div>
-              );
+              return <CodeBlock key={idx} code={block.value} language={block.language} />;
             }
+            if (block.type === 'image') {
+              return <ArticleImage key={idx} src={block.src} alt={block.alt} />;
+            }
+            if (block.type === 'heading') {
+              return <h2 key={idx}>{block.value}</h2>;
+            }
+            if (block.type === 'list') {
+              return <ul key={idx}>{block.items.map((item, i) => <li key={i}>{item}</li>)}</ul>;
+            }
+            // Text, with inline image support. A blank line starts a new paragraph.
+            return renderContent(block.value || '').map((part, partIdx) => (
+              part.type === 'image'
+                ? <ArticleImage key={`${idx}-${partIdx}`} src={part.src} alt={part.alt} />
+                : part.content.split(/\n{2,}/).filter((p) => p.trim()).map((p, i) => (
+                    <p key={`${idx}-${partIdx}-${i}`}>{p}</p>
+                  ))
+            ));
           })}
         </div>
 
+        {displayTags.length > 0 && <p className="sg-meta sg-article-tags">{t('tags')}: {displayTags.join(', ')}</p>}
+
+        <ShareButtons title={displayTitle || editedPost.title} slug={post.slug} />
+
         <AuthorBio />
 
-        {/* Share buttons at bottom */}
-        <ShareButtons title={displayTitle} slug={post.slug} />
+        {/* The newsletter form (NewsletterSignup) is off the page for now: it only saved
+            the address in the reader's own browser, so nobody received it. Put it back
+            here once it is connected to a real mailing list. */}
 
-        {/* Newsletter Signup - Conversion optimization */}
-        <section style={{
-          marginTop: '48px',
-          paddingTop: '48px',
-          borderTop: '1px solid rgba(0, 255, 65, 0.2)'
-        }}>
-          <NewsletterSignup variant="default" />
-        </section>
-
-        {/* Related Posts Section */}
         {allPosts.length > 0 && (
-          <RelatedPosts currentPost={editedPost} allPosts={allPosts} />
+          <RelatedPosts currentPost={{ ...editedPost, slug: post.slug }} allPosts={allPosts} />
         )}
 
-        <div style={{ height: 10 }} />
-        <div className="btnRow">
-          <Link className="btn btnPrimary" href="/blog">{t('backToLogbook')}</Link>
-          <Link className="btn btnGhost" href="/">Home</Link>
-        </div>
+        <Link className="sg-go" href="/blog">← {t('backToLogbook')}</Link>
       </div>
     </article>
   );

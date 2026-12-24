@@ -3,22 +3,16 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useTranslation } from '../hooks/useTranslation';
 
-export default function MobileMenu({ isAdmin, onLogout, onQuickCapture }) {
+/**
+ * Phone menu: a "Menu" button that opens a plain full-screen list.
+ */
+export default function MobileMenu({ links, isAdmin, onLogout, onQuickCapture }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
   const pathname = usePathname();
-  
-  // Mount check to prevent hydration mismatch
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-  
-  // Direct admin check - only after mount
-  const checkIsAdmin = () => {
-    if (!isMounted) return false;
-    return sessionStorage.getItem('admin_authenticated') === 'true';
-  };
+  const { t } = useTranslation();
 
   // Prevent body scroll when menu is open - Robust iOS fix
   useEffect(() => {
@@ -51,7 +45,7 @@ export default function MobileMenu({ isAdmin, onLogout, onQuickCapture }) {
     const handleKeyDown = (e) => {
       // Get all focusable menu items
       const menuItemsElements = document.querySelectorAll(
-        '.mobile-menu-item, .mobile-menu-reading-btn'
+        '.sg-menu a, .sg-menu button, .sg-menu-toggle'
       );
       const currentIndex = Array.from(menuItemsElements).findIndex(
         el => el === document.activeElement
@@ -62,7 +56,7 @@ export default function MobileMenu({ isAdmin, onLogout, onQuickCapture }) {
           e.preventDefault();
           setIsOpen(false);
           // Return focus to toggle button
-          document.querySelector('.mobile-menu-toggle')?.focus();
+          document.querySelector('.sg-menu-toggle')?.focus();
           break;
 
         case 'ArrowDown':
@@ -110,163 +104,44 @@ export default function MobileMenu({ isAdmin, onLogout, onQuickCapture }) {
     document.addEventListener('keydown', handleKeyDown);
 
     // Focus first menu item when menu opens
-    const firstMenuItem = document.querySelector('.mobile-menu-item');
+    const firstMenuItem = document.querySelector('.sg-menu a');
     firstMenuItem?.focus();
 
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  const menuItems = [
-    { href: '/', label: 'Home', icon: '🏠' },
-    { href: '/blog', label: 'Blog', icon: '📡' },
-    { href: '/skills', label: 'Skills', icon: '🛠️' },
-    { href: '/about', label: 'About', icon: '👽' },
-  ];
-
-  const handleLinkClick = () => {
-    setIsOpen(false);
-  };
-
-  const handleLogout = () => {
-    setIsOpen(false);
-    if (onLogout) {
-      onLogout();
-    }
-  };
+  const close = () => setIsOpen(false);
 
   return (
     <>
-      {/* Hamburger Button */}
       <button
-        className={`mobile-menu-toggle ${isOpen ? 'open' : ''}`}
+        className="sg-menu-toggle"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle menu"
         aria-expanded={isOpen}
+        aria-controls="sg-menu"
       >
-        <span className="hamburger-line"></span>
-        <span className="hamburger-line"></span>
-        <span className="hamburger-line"></span>
+        {isOpen ? t('close') : 'Menu'}
       </button>
 
-      {/* Backdrop */}
       {isOpen && (
-        <div
-          className="mobile-menu-backdrop"
-          onClick={() => setIsOpen(false)}
-        />
+        <nav className="sg-menu" id="sg-menu" aria-label="Menu">
+          {[{ href: '/', label: t('home') }, ...links].map(({ href, label }) => (
+            <Link key={href} href={href} onClick={close} aria-current={pathname === href ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+
+          {isAdmin && (
+            <>
+              <button onClick={() => { close(); onQuickCapture?.(); }}>Quick Capture</button>
+              <Link href="/settings" onClick={close}>{t('settings')}</Link>
+              <button onClick={() => { close(); onLogout?.(); }}>{t('logout')}</button>
+            </>
+          )}
+
+          <LanguageSwitcher />
+        </nav>
       )}
-
-      {/* Menu Panel */}
-      <nav
-        className={`mobile-menu-panel ${isOpen ? 'open' : ''}`}
-        aria-label="Mobile navigation"
-      >
-        {/* Small Reading Mode Button */}
-        <button
-          className="mobile-menu-reading-btn"
-          onClick={() => {
-            const html = document.documentElement;
-            html.classList.toggle('reading-mode');
-          }}
-          aria-label="Toggle reading mode"
-          title="Reading Mode"
-        >
-          <span className="toggle-icon">📖</span>
-        </button>
-
-        <div className="mobile-menu-content">
-          {/* Cosmic Background Animation */}
-          <div className="mobile-menu-bg-orbs">
-            <div className="orb orb-1"></div>
-            <div className="orb orb-2"></div>
-            <div className="orb orb-3"></div>
-          </div>
-
-          {/* Menu Items */}
-          <div className="mobile-menu-items">
-            {menuItems.map((item, index) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`mobile-menu-item ${pathname === item.href ? 'active' : ''}`}
-                onClick={handleLinkClick}
-                style={{ '--item-index': index }}
-              >
-                <span className="menu-item-icon">{item.icon}</span>
-                <span className="menu-item-label">{item.label}</span>
-                <span className="menu-item-arrow">→</span>
-              </Link>
-            ))}
-
-            {/* Admin Section */}
-            {checkIsAdmin() && (
-              <>
-                <div className="mobile-menu-divider"></div>
-                
-                {/* Quick Capture - Highlighted */}
-                <button
-                  className="mobile-menu-item mobile-menu-quick-capture"
-                  onClick={() => {
-                    setIsOpen(false);
-                    if (onQuickCapture) onQuickCapture();
-                  }}
-                  style={{ '--item-index': menuItems.length }}
-                >
-                  <span className="menu-item-icon">✨</span>
-                  <span className="menu-item-label">Quick Capture</span>
-                  <span className="menu-item-arrow">→</span>
-                </button>
-
-                <Link
-                  href="/settings"
-                  className={`mobile-menu-item ${pathname === '/settings' ? 'active' : ''}`}
-                  onClick={handleLinkClick}
-                  style={{ '--item-index': menuItems.length + 1 }}
-                >
-                  <span className="menu-item-icon">⚙️</span>
-                  <span className="menu-item-label">Settings</span>
-                  <span className="menu-item-arrow">→</span>
-                </Link>
-
-                <button
-                  className="mobile-menu-item mobile-menu-logout"
-                  onClick={handleLogout}
-                  style={{ '--item-index': menuItems.length + 2 }}
-                >
-                  <span className="menu-item-icon">🚪</span>
-                  <span className="menu-item-label">Logout</span>
-                  <span className="menu-item-arrow">→</span>
-                </button>
-              </>
-            )}
-
-            {!checkIsAdmin() && (
-              <>
-                <div className="mobile-menu-divider"></div>
-                
-                <Link
-                  href="/admin"
-                  className={`mobile-menu-item ${pathname === '/admin' ? 'active' : ''}`}
-                  onClick={handleLinkClick}
-                  style={{ '--item-index': menuItems.length }}
-                >
-                  <span className="menu-item-icon">🔒</span>
-                  <span className="menu-item-label">Admin</span>
-                  <span className="menu-item-arrow">→</span>
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Status Indicator */}
-          <div className="mobile-menu-footer">
-            <div className="signal-status">
-              <span className="status-dot"></span>
-              <span className="status-text">Signal Active</span>
-            </div>
-          </div>
-        </div>
-      </nav>
     </>
   );
 }
